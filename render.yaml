@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: paw-brawl
+    runtime: static
+    buildCommand: npm ci && npm run build -w @party/client
+    staticPublishPath: client/dist
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
